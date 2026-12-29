@@ -11,7 +11,9 @@
 
 ## Готовый файл
 
-`RPHelper.exe` запускается на Windows без установки Rust. База законов уже внутри. При первом запуске программа скачивает модели и рядом с собой создаёт `rockford-transcribe.exe`.
+Скачайте [RPHelper.exe](https://github.com/voidzxcdev/rphelper/releases/download/v0.1.0/RPHelper.exe) и запустите его на Windows 10 или Windows 11. Rust ставить не нужно. База законов уже внутри. При первом запуске программа скачивает модели и рядом с собой создаёт `rockford-transcribe.exe`.
+
+Если Windows пишет, что не найден `VCRUNTIME140.dll`, поставьте [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 
 ## Сборка из исходников
 
