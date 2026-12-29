@@ -2,16 +2,18 @@
 
 Компактное окно для сотрудника Rockford. Оно записывает микрофон и, если система отдаёт loopback, звук игры, расшифровывает запись и предлагает статьи из базы законодательства.
 
-При первом запуске программа сама скачивает:
+При первом запуске программа сама скачивает только нужные файлы модели:
 
 - Whisper `ggml-small.bin`
 - Qwen3.5 4B `Q4_K_M`
+
+Ollama и другие отдельные программы не нужны. Если файл Qwen уже лежит рядом с программой или остался от прошлой загрузки, повторно он не скачивается.
 
 Модели лежат в `%LOCALAPPDATA%\RockfordOverlay\models` на Windows и в `~/.local/share/rockford-overlay/models` на Linux. Qwen работает на процессоре, без видеокарты.
 
 ## Готовый файл
 
-Скачайте [RPHelper.exe](https://github.com/voidzxcdev/rphelper/releases/download/v0.1.0/RPHelper.exe) и запустите его на Windows 10 или Windows 11. Rust ставить не нужно. База законов уже внутри. При первом запуске программа скачивает модели и рядом с собой создаёт `rockford-transcribe.exe`.
+Скачайте [RPHelper.exe](https://github.com/voidzxcdev/rphelper/releases/download/v0.1.1/RPHelper.exe) и запустите его на Windows 10 или Windows 11. Rust и Ollama ставить не нужно. База законов уже внутри. При первом запуске программа скачивает только файлы модели и рядом с собой создаёт `rockford-transcribe.exe`.
 
 Если Windows пишет, что не найден `VCRUNTIME140.dll`, поставьте [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 

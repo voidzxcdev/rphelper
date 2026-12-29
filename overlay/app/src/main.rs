@@ -64,7 +64,7 @@ impl Overlay {
         Self {
             setup: SetupProgress {
                 label: "Автоматическая настройка".into(),
-                detail: "Проверяю модели".into(),
+                detail: "Ollama не нужен. Скачиваются только файлы модели.".into(),
                 fraction: 0.02,
                 done: false,
                 error: None,

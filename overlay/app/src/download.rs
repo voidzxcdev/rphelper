@@ -15,16 +15,35 @@ pub struct SetupProgress {
 
 pub fn ensure_models(tx: Sender<SetupProgress>) -> Result<()> {
     fs::create_dir_all(crate::paths::models_dir())?;
+    let _ = tx.send(SetupProgress {
+        label: "Готовлю модели".into(),
+        detail: "Ollama не нужен. Скачиваются только файлы модели.".into(),
+        fraction: 0.02,
+        done: false,
+        error: None,
+    });
     download_if_needed(
         "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin",
         &crate::paths::whisper_model_path(),
         "Скачиваю модель распознавания речи",
         &tx,
     )?;
+    if !model_ready(&crate::paths::qwen_model_path()) {
+        if let Some(existing) = crate::paths::existing_qwen_gguf() {
+            let _ = tx.send(SetupProgress {
+                label: "Беру уже скачанный файл Qwen3.5 4B".into(),
+                detail: existing.display().to_string(),
+                fraction: 0.4,
+                done: false,
+                error: None,
+            });
+            fs::copy(&existing, crate::paths::qwen_model_path())?;
+        }
+    }
     download_if_needed(
         "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
         &crate::paths::qwen_model_path(),
-        "Скачиваю Qwen3.5 4B",
+        "Скачиваю файл модели Qwen3.5 4B",
         &tx,
     )?;
     let _ = tx.send(SetupProgress {
@@ -37,8 +56,12 @@ pub fn ensure_models(tx: Sender<SetupProgress>) -> Result<()> {
     Ok(())
 }
 
+fn model_ready(dest: &Path) -> bool {
+    dest.exists() && dest.metadata().map(|meta| meta.len() > 1_000_000).unwrap_or(false)
+}
+
 fn download_if_needed(url: &str, dest: &Path, label: &str, tx: &Sender<SetupProgress>) -> Result<()> {
-    if dest.exists() && dest.metadata()?.len() > 1_000_000 {
+    if model_ready(dest) {
         let _ = tx.send(SetupProgress {
             label: label.into(),
             detail: "Уже скачано".into(),
