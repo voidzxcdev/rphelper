@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +38,17 @@ export function MobileNav({
         <SheetHeader>
           <SheetTitle className="text-stone-100">Документы Rockford</SheetTitle>
         </SheetHeader>
+        <div className="flex flex-col gap-2 px-4 pb-3 text-sm">
+          <Link href="/arrest" className="text-amber-100">
+            Задержание
+          </Link>
+          <Link href="/overlay" className="text-amber-100">
+            Оверлей
+          </Link>
+          <Link href="/handbook" className="text-stone-300">
+            Памятка
+          </Link>
+        </div>
         <div className="overflow-y-auto px-3 pb-6">
           <DocumentNav documents={documents} activeSlug={activeSlug} />
         </div>

@@ -31,6 +31,14 @@ export default async function HomePage() {
           <Badge variant="secondary">{db.article_count} блоков статей</Badge>
           <Badge variant="secondary">Только Rockford</Badge>
         </div>
+        <div className="mt-5">
+          <Link
+            href="/arrest"
+            className="inline-flex rounded-lg bg-amber-200 px-3 py-2 text-sm font-medium text-stone-950 hover:bg-amber-100"
+          >
+            Разбор задержания
+          </Link>
+        </div>
       </section>
 
       <div className="mt-8 space-y-8">

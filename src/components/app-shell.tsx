@@ -34,6 +34,9 @@ export function AppShell({
               <Link href="/handbook" className="hover:text-amber-100">
                 Памятка
               </Link>
+              <Link href="/arrest" className="hover:text-amber-100">
+                Задержание
+              </Link>
             </div>
           </div>
           <SearchBox />
