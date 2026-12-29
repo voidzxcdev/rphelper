@@ -42,5 +42,6 @@ next-env.d.ts
 
 # downloaded source HTML
 /data/raw/
+/overlay/target/
 __pycache__/
 *.pyc
