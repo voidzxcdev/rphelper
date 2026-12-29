@@ -42,3 +42,10 @@ pub fn legislation_path() -> Option<PathBuf> {
     }
     candidates.into_iter().find(|path| Path::new(path).exists())
 }
+
+pub fn legislation_json() -> anyhow::Result<String> {
+    if let Some(path) = legislation_path() {
+        return Ok(std::fs::read_to_string(path)?);
+    }
+    Ok(include_str!("../../../data/legislation.json").to_string())
+}

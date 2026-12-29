@@ -3,6 +3,8 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::process::Command;
 
+const EMBEDDED_HELPER: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/embedded_transcribe.bin"));
+
 pub fn transcribe(samples: &[f32]) -> Result<String> {
     if samples.len() < 1600 {
         return Err(anyhow!("Запись слишком короткая"));
@@ -15,9 +17,17 @@ pub fn transcribe(samples: &[f32]) -> Result<String> {
     }
     drop(file);
 
-    let output = Command::new(&helper)
+    let mut command = Command::new(&helper);
+    command
         .arg(crate::paths::whisper_model_path())
-        .arg(&samples_path)
+        .arg(&samples_path);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    let output = command
         .output()
         .with_context(|| format!("Не удалось запустить {}", helper.display()))?;
     let _ = std::fs::remove_file(&samples_path);
@@ -40,7 +50,19 @@ fn helper_path() -> Result<PathBuf> {
     if candidate.exists() {
         return Ok(candidate);
     }
+    if !EMBEDDED_HELPER.is_empty() {
+        std::fs::write(&candidate, EMBEDDED_HELPER)
+            .with_context(|| format!("Не удалось подготовить {}", candidate.display()))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mut permissions = std::fs::metadata(&candidate)?.permissions();
+            permissions.set_mode(0o755);
+            std::fs::set_permissions(&candidate, permissions)?;
+        }
+        return Ok(candidate);
+    }
     Err(anyhow!(
-        "Рядом с программой нет rockford-transcribe. Соберите оба файла командой cargo build --workspace."
+        "Рядом с программой нет модуля расшифровки. Скачайте готовый RPHelper.exe или соберите overlay."
     ))
 }

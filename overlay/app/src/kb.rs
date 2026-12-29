@@ -44,9 +44,7 @@ pub fn knowledge() -> Result<&'static KnowledgeBase> {
     if let Some(kb) = KB.get() {
         return Ok(kb);
     }
-    let path = crate::paths::legislation_path()
-        .ok_or_else(|| anyhow!("Не найден файл data/legislation.json"))?;
-    let raw = std::fs::read_to_string(path)?;
+    let raw = crate::paths::legislation_json()?;
     let db: Database = serde_json::from_str(&raw)?;
     let uk = db
         .documents

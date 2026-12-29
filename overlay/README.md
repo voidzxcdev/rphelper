@@ -9,7 +9,11 @@
 
 Модели лежат в `%LOCALAPPDATA%\RockfordOverlay\models` на Windows и в `~/.local/share/rockford-overlay/models` на Linux. Qwen работает на процессоре, без видеокарты.
 
-## Запуск
+## Готовый файл
+
+`RPHelper.exe` запускается на Windows без установки Rust. База законов уже внутри. При первом запуске программа скачивает модели и рядом с собой создаёт `rockford-transcribe.exe`.
+
+## Сборка из исходников
 
 Нужны Rust, CMake и C++ компилятор.
 
